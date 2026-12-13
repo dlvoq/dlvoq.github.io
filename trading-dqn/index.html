@@ -241,7 +241,7 @@
   the agent chooses between two positions -long or flat- trying to beat the most
   boring, hardest-to-beat strategy there is: staying long the whole time
   (<em>buy & hold</em>). This wasn't an exercise in "I built a model and it made money"
-  -in fact, in two of the three cases I tested, it lost to the benchmark- but rather
+  -in fact, with my first architecture it lost to the benchmark in two of the three cases I tested- but rather
   in honestly documenting what worked, what didn't, and why.
   </p>
 
@@ -445,8 +445,8 @@
   </figure>
 
   <p>
-  Here the agent beat the benchmark on all four metrics (except win rate, which we
-  already saw isn't comparable). Good sign -but this was the easiest scenario, built on
+  Here the agent beat the benchmark on every metric that can be compared (total return,
+  Sharpe ratio, and max drawdown; win rate, as we already saw, isn't comparable). Good sign -but this was the easiest scenario, built on
   purpose with downtrends so there'd be something to dodge.
   </p>
 
@@ -540,8 +540,8 @@
   </figure>
   <figure>
     <img src="aapl_backtest_3layer.png" alt="Backtest, AAPL, 3-layer network">
-    <figcaption>The agent now nearly matches the benchmark by the end of the test
-    period.</figcaption>
+    <figcaption>The agent now ends slightly above the benchmark (24.15% vs.
+    23.81%).</figcaption>
   </figure>
   <figure>
     <img src="mu_training_3layer.png" alt="Training, MU, 3-layer network">
@@ -554,19 +554,21 @@
 
   <p>
   There was the answer, and it was fairly clear: on both real assets, the deeper
-  network improved all four metrics without exception. The most interesting part is
+  network improved total return, Sharpe ratio, and maximum drawdown, with only a
+  slight dip in win rate on MU (57.89% to 57.38%). The most interesting part is
   that <strong>the deep agent's Sharpe ratio beat buy & hold's on both</strong>
-  (2.894 vs. 2.774 on MU; 1.503 vs. 1.064 on AAPL) -something that hadn't happened once
+  (2.894 vs. 2.774 on MU; 1.503 vs. 1.064 on AAPL) - something that had not happened once
   with the shallow network. Much of what looked like "the market beats the agent" was
-  actually "the network didn't have enough left to give."
+  actually "the network did not have enough left to give."
   </p>
   <p>
-  Notice what didn't change: the agent's absolute total return is still below buy &
-  hold on both assets, even with the deep network. The improvement is in the
-  risk-return relationship and in drawdown control, not in capturing more raw return
-  during the climb. If what matters is the final number in the account, buy & hold
-  still wins. If what matters is how much risk you took to get there, the deep agent
-  now competes on equal footing.
+  Notice what the deeper network did not change: on MU, the agent's total return
+  remained below buy-and-hold (358.47% vs. 512.30%). On AAPL it slightly exceeded
+  buy-and-hold (24.15% vs. 23.81%), and on both assets its Sharpe ratio was higher.
+  The main gain is in the risk-return relationship and in drawdown control. If what
+  matters is the final number in the account on MU, buy & hold still wins. If what
+  matters is how much risk you took to get there, the deep agent now competes on
+  equal footing.
   </p>
 
   <h2>What I take away from this</h2>
